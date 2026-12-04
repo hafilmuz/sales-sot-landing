@@ -1,5 +1,5 @@
 /* ==========================================================
-   ShoFlow — Landing Page Scripts (Vanilla JS, no libraries)
+   ShopFlow — Landing Page Scripts (Vanilla JS, no libraries)
    ----------------------------------------------------------
    1. CONFIG ............ edit your contact details & WhatsApp messages
    2. Helpers + WhatsApp buttons
@@ -21,15 +21,15 @@ const CONFIG = {
 
   // Messages that open pre-filled in WhatsApp. The key matches data-whatsapp="..." in index.html.
   messages: {
-    demo:  "Hi ShoFlow team, I'd like to book a FREE DEMO for my shop.\n\nShop Name: \nOwner Name: \nShop Type (spices / kirana / dry fruits / bakery / mini mart): ",
-    basic: "Hi ShoFlow team, I'd like to choose the Basic Setup (₹2,499 one-time). I understand Maintenance (₹299/month) continues after setup.\n\nShop Name: \nOwner Name: \nShop Type: ",
-    start: "Hi ShoFlow team, I'd like to get started with ShoFlow: Basic Setup (₹2,499 one-time) + Maintenance (₹299/month).\n\nShop Name: \nOwner Name: \nShop Type: ",
-    general: "Hi ShoFlow team, I'd like to know more about ShoFlow."
+    demo: "Hi ShopFlow team, I'd like to book a FREE DEMO for my shop.\n\nShop Name: \nOwner Name: \nShop Type (spices / kirana / dry fruits / bakery / mini mart): ",
+    basic: "Hi ShopFlow team, I'd like to choose the Basic Setup (₹2,499 one-time). I understand Maintenance (₹299/month) continues after setup.\n\nShop Name: \nOwner Name: \nShop Type: ",
+    start: "Hi ShopFlow team, I'd like to get started with ShopFlow: Basic Setup (₹2,499 one-time) + Maintenance (₹299/month).\n\nShop Name: \nOwner Name: \nShop Type: ",
+    general: "Hi ShopFlow team, I'd like to know more about ShopFlow."
   }
 };
 
 /* ---------- 2. Helpers + WhatsApp buttons ---------- */
-const $  = (sel, root = document) => root.querySelector(sel);
+const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const inr = (n) => "₹" + Number(n).toLocaleString("en-IN", { maximumFractionDigits: 2 });
 const num = (n) => Number(n).toLocaleString("en-IN", { maximumFractionDigits: 3 });
@@ -54,8 +54,8 @@ $$("[data-whatsapp]").forEach((a) => { a.href = whatsappUrl(a.dataset.whatsapp);
 // Footer contact links
 $$("[data-contact]").forEach((el) => {
   const type = el.dataset.contact;
-  if (type === "phone")    { el.textContent = CONFIG.phoneDisplay; el.href = "tel:" + CONFIG.phoneDial; }
-  if (type === "email")    { el.textContent = CONFIG.email; el.href = "mailto:" + CONFIG.email; }
+  if (type === "phone") { el.textContent = CONFIG.phoneDisplay; el.href = "tel:" + CONFIG.phoneDial; }
+  if (type === "email") { el.textContent = CONFIG.email; el.href = "mailto:" + CONFIG.email; }
   if (type === "whatsapp") { el.textContent = "Chat on WhatsApp"; el.href = whatsappUrl("general"); }
 });
 $$("[data-owner]").forEach((el) => { el.textContent = CONFIG.ownerName; });
@@ -121,9 +121,9 @@ $("#year").textContent = new Date().getFullYear();
   /* Sample products. Prices are per base unit (g, ml or packet).
      EDIT these to change what visitors can try in the demo. */
   const ITEMS = [
-    { id: "pepper",   name: "Black Pepper",    kind: "weight", step: 250, price: 1,    rate: "₹1,000 / kg",  stock: 2500, low: 2000 },
-    { id: "turmeric", name: "Turmeric Powder", kind: "count",  step: 1,   price: 60,   rate: "₹60 / packet", stock: 14,   low: 10 },
-    { id: "oil",      name: "Sesame Oil",      kind: "volume", step: 500, price: 0.32, rate: "₹320 / litre", stock: 9000, low: 5000 }
+    { id: "pepper", name: "Black Pepper", kind: "weight", step: 250, price: 1, rate: "₹1,000 / kg", stock: 2500, low: 2000 },
+    { id: "turmeric", name: "Turmeric Powder", kind: "count", step: 1, price: 60, rate: "₹60 / packet", stock: 14, low: 10 },
+    { id: "oil", name: "Sesame Oil", kind: "volume", step: 500, price: 0.32, rate: "₹320 / litre", stock: 9000, low: 5000 }
   ];
   const START_STOCK = Object.fromEntries(ITEMS.map((i) => [i.id, i.stock]));
 
@@ -272,7 +272,7 @@ $("#year").textContent = new Date().getFullYear();
   });
 
   $("#downloadPdf").addEventListener("click", () => {
-    showToast("In your ShoFlow, this downloads your itemized daily PDF report.");
+    showToast("In your ShopFlow, this downloads your itemized daily PDF report.");
   });
 
   // Tabs
