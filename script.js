@@ -1,5 +1,5 @@
 /* ==========================================================
-   ShopFlow — Landing Page Scripts (Vanilla JS, no libraries)
+   ShoFlow — Landing Page Scripts (Vanilla JS, no libraries)
    ----------------------------------------------------------
    1. CONFIG ............ edit your contact details & WhatsApp messages
    2. Helpers + WhatsApp buttons
@@ -21,7 +21,7 @@ const CONFIG = {
 
   // Messages that open pre-filled in WhatsApp. The key matches data-whatsapp="..." in index.html.
   messages: {
-    demo: "Hi ShopFlow team, I'd like to book a FREE DEMO for my shop.\n\nShop Name: \nOwner Name: \nShop Type (spices / kirana / dry fruits / bakery / mini mart): ",
+    demo:  "Hi ShopFlow team, I'd like to book a FREE DEMO for my shop.\n\nShop Name: \nOwner Name: \nShop Type (spices / kirana / dry fruits / bakery / mini mart): ",
     basic: "Hi ShopFlow team, I'd like to choose the Basic Setup (₹2,499 one-time). I understand Maintenance (₹299/month) continues after setup.\n\nShop Name: \nOwner Name: \nShop Type: ",
     start: "Hi ShopFlow team, I'd like to get started with ShopFlow: Basic Setup (₹2,499 one-time) + Maintenance (₹299/month).\n\nShop Name: \nOwner Name: \nShop Type: ",
     general: "Hi ShopFlow team, I'd like to know more about ShopFlow."
@@ -29,7 +29,7 @@ const CONFIG = {
 };
 
 /* ---------- 2. Helpers + WhatsApp buttons ---------- */
-const $ = (sel, root = document) => root.querySelector(sel);
+const $  = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const inr = (n) => "₹" + Number(n).toLocaleString("en-IN", { maximumFractionDigits: 2 });
 const num = (n) => Number(n).toLocaleString("en-IN", { maximumFractionDigits: 3 });
@@ -54,8 +54,8 @@ $$("[data-whatsapp]").forEach((a) => { a.href = whatsappUrl(a.dataset.whatsapp);
 // Footer contact links
 $$("[data-contact]").forEach((el) => {
   const type = el.dataset.contact;
-  if (type === "phone") { el.textContent = CONFIG.phoneDisplay; el.href = "tel:" + CONFIG.phoneDial; }
-  if (type === "email") { el.textContent = CONFIG.email; el.href = "mailto:" + CONFIG.email; }
+  if (type === "phone")    { el.textContent = CONFIG.phoneDisplay; el.href = "tel:" + CONFIG.phoneDial; }
+  if (type === "email")    { el.textContent = CONFIG.email; el.href = "mailto:" + CONFIG.email; }
   if (type === "whatsapp") { el.textContent = "Chat on WhatsApp"; el.href = whatsappUrl("general"); }
 });
 $$("[data-owner]").forEach((el) => { el.textContent = CONFIG.ownerName; });
@@ -121,9 +121,9 @@ $("#year").textContent = new Date().getFullYear();
   /* Sample products. Prices are per base unit (g, ml or packet).
      EDIT these to change what visitors can try in the demo. */
   const ITEMS = [
-    { id: "pepper", name: "Black Pepper", kind: "weight", step: 250, price: 1, rate: "₹1,000 / kg", stock: 2500, low: 2000 },
-    { id: "turmeric", name: "Turmeric Powder", kind: "count", step: 1, price: 60, rate: "₹60 / packet", stock: 14, low: 10 },
-    { id: "oil", name: "Sesame Oil", kind: "volume", step: 500, price: 0.32, rate: "₹320 / litre", stock: 9000, low: 5000 }
+    { id: "pepper",   name: "Black Pepper",    kind: "weight", step: 250, price: 1,    rate: "₹1,000 / kg",  stock: 2500, low: 2000 },
+    { id: "turmeric", name: "Turmeric Powder", kind: "count",  step: 1,   price: 60,   rate: "₹60 / packet", stock: 14,   low: 10 },
+    { id: "oil",      name: "Sesame Oil",      kind: "volume", step: 500, price: 0.32, rate: "₹320 / litre", stock: 9000, low: 5000 }
   ];
   const START_STOCK = Object.fromEntries(ITEMS.map((i) => [i.id, i.stock]));
 
@@ -227,7 +227,7 @@ $("#year").textContent = new Date().getFullYear();
     if (!lines.length) return;
     const total = cartTotal();
     lines.forEach((l) => { state.stock[l.id] -= l.qty; });
-    state.history.push({ lines, total, pay: state.pay });
+    state.history.push({ lines, total, pay: state.pay, no: BASE.bills + state.history.length + 1 });
     state.cart = {};
     renderBill();
     renderReport();
@@ -271,8 +271,108 @@ $("#year").textContent = new Date().getFullYear();
     showToast(`Bill cancelled · ${inr(last.total)} removed · stock restored`);
   });
 
+  /* ---------- Print / Share Invoice (A4 sample) ----------
+     EDIT the sample shop details shown on the demo invoice here. */
+  const SHOP = { name: "Your Spice Corner", address: "12, Market Road, Your City", phone: "+91 98XXX XXXXX" };
+  const LOGO_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 21c0 2 2 3 6 3s6-1 6-3.5S19 17 16 16s-6-1.5-6-4 2-3.5 6-3.5 6 1 6 3" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>';
+  const invModal = $("#invModal"), invPaper = $("#invPaper"), printArea = $("#printArea");
+  let currentInvoice = null, invOpener = null;
+
+  // Picks what to show: the bill being made, else the last completed bill, else a sample
+  function getInvoiceData() {
+    const make = (pairs) => pairs.map(([id, q]) => { const it = ITEMS.find((i) => i.id === id); return { it, q, amt: lineTotal(it, q) }; });
+    const cartPairs = ITEMS.filter((it) => state.cart[it.id]).map((it) => [it.id, state.cart[it.id]]);
+    if (cartPairs.length) return { no: BASE.bills + state.history.length + 1, rows: make(cartPairs), pay: state.pay, sample: false };
+    const last = state.history[state.history.length - 1];
+    if (last) return { no: last.no, rows: make(last.lines.map((l) => [l.id, l.qty])), pay: last.pay, sample: false };
+    return { no: BASE.bills + 1, rows: make([["pepper", 250], ["turmeric", 1]]), pay: "Cash", sample: true };
+  }
+  const invTotal = (d) => d.rows.reduce((s, r) => s + r.amt, 0);
+  const billNo = (d) => "#" + String(d.no).padStart(3, "0");
+  const stamp = () => new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) + ", " + new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+
+  function invoiceHtml(d) {
+    const rows = d.rows.map((r, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${r.it.name}</td>
+        <td>${fmtQty(r.it, r.q)}<small>${fmtConv(r.it, r.q)}</small></td>
+        <td class="col-rate">${r.it.rate}</td>
+        <td class="r">${inr(r.amt)}</td>
+      </tr>`).join("");
+    return `
+    <div class="invoice">
+      <div class="invoice__head">
+        <div class="invoice__brand">
+          <span class="invoice__logo">${LOGO_SVG}</span>
+          <div><strong>${SHOP.name}</strong><small>${SHOP.address}<br>Ph: ${SHOP.phone}</small></div>
+        </div>
+        <div class="invoice__meta">
+          <b>INVOICE</b><span>No. ${billNo(d)}</span><span>${stamp()}</span>
+          ${d.sample ? '<span class="invoice__sample">Sample</span>' : ""}
+        </div>
+      </div>
+      <div class="invoice__to">Billed to: <b>Walk-in Customer</b></div>
+      <table class="invoice__table">
+        <thead><tr><th>#</th><th>Item</th><th>Qty</th><th class="col-rate">Rate</th><th class="r">Amount</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div class="invoice__totals">
+        <div><span>Subtotal</span><span>${inr(invTotal(d))}</span></div>
+        <div><span>Paid by</span><span>${d.pay}</span></div>
+        <div class="grand"><span>Total</span><span>${inr(invTotal(d))}</span></div>
+      </div>
+      <div class="invoice__foot">Thank you for shopping with us! · Generated with ShopFlow</div>
+    </div>`;
+  }
+
+  // Short text version of the bill that is sent on WhatsApp
+  function invoiceText(d) {
+    const lines = d.rows.map((r) => `• ${r.it.name} — ${fmtQty(r.it, r.q)} = ${inr(r.amt)}`).join("\n");
+    return `*${SHOP.name}* — Invoice ${billNo(d)}\n${stamp()}\n\n${lines}\n\n*Total: ${inr(invTotal(d))}* (${d.pay})\nThank you for shopping with us! 🙏`;
+  }
+
+  function openInvoice() {
+    invOpener = document.activeElement;
+    currentInvoice = getInvoiceData();
+    const html = invoiceHtml(currentInvoice);
+    invPaper.innerHTML = html;
+    printArea.innerHTML = html;
+    invModal.hidden = false;
+    document.body.classList.add("no-scroll");
+    $(".inv-modal__body", invModal).scrollTop = 0;
+    $("#invClose").focus();
+  }
+  function closeInvoice() {
+    invModal.hidden = true;
+    document.body.classList.remove("no-scroll");
+    if (invOpener) invOpener.focus();
+  }
+  function printInvoice() {
+    document.body.classList.add("is-printing-invoice");
+    window.print();
+  }
+  window.addEventListener("afterprint", () => document.body.classList.remove("is-printing-invoice"));
+
+  $("#openInvoice").addEventListener("click", openInvoice);
+  $("#invClose").addEventListener("click", closeInvoice);
+  $("#invBackdrop").addEventListener("click", closeInvoice);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !invModal.hidden) closeInvoice(); });
+  $("#invPrint").addEventListener("click", printInvoice);
+  $("#invPdf").addEventListener("click", () => {
+    showToast("In the print window, choose “Save as PDF”.");
+    setTimeout(printInvoice, 500);
+  });
+  $("#invWaForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    let digits = $("#invPhone").value.replace(/\D/g, "");
+    if (digits.length === 10) digits = "91" + digits;
+    else if (!(digits.length === 12 && digits.startsWith("91"))) { showToast("Please enter a valid 10-digit WhatsApp number."); return; }
+    window.open("https://wa.me/" + digits + "?text=" + encodeURIComponent(invoiceText(currentInvoice)), "_blank", "noopener");
+  });
+
   $("#downloadPdf").addEventListener("click", () => {
-    showToast("In your ShopFlow, this downloads your itemized daily PDF report.");
+    showToast("In your ShoFlow, this downloads your itemized daily PDF report.");
   });
 
   // Tabs

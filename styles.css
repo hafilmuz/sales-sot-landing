@@ -1,5 +1,5 @@
 /* ==========================================================
-   ShopFlow — Landing Page Styles
+   ShoFlow — Landing Page Styles
    ----------------------------------------------------------
    EDIT COLORS HERE: change the variables below and the whole
    page updates. Sections are marked with big comment headers.
@@ -278,6 +278,81 @@ h1, h2, h3 { font-family: var(--font-head); color: var(--green); letter-spacing:
 .note ul { display: grid; gap: 6px; font-size: 14.5px; color: var(--muted); margin-bottom: 12px; }
 .note strong { color: var(--ink); }
 .note p { font-size: 13.5px; font-weight: 600; color: #8a5c14; background: var(--gold-100); border-radius: 10px; padding: 8px 12px; }
+
+/* ---------- NEW: A4 invoice feature card ---------- */
+.card--wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center; background: linear-gradient(135deg, #fff, var(--gold-100)); border-color: rgba(197, 140, 53, .55); }
+.card--wide__main { display: flex; gap: 18px; align-items: flex-start; }
+.card--wide__main .card__icon { flex: none; margin-bottom: 0; }
+.card--wide h3 { font-size: 24px; }
+.tag-new { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: var(--gold); color: #fff; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+.card__link { display: inline-block; margin-top: 12px; font-weight: 600; font-size: 14.5px; color: var(--green); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(197, 140, 53, .6); }
+.card__link:hover { color: var(--gold-600); }
+.card__points { display: grid; gap: 10px; }
+.card__points li { position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px 12px 46px; box-shadow: var(--shadow-sm); }
+.card__points li::before { content: ""; position: absolute; left: 14px; top: 14px; width: 22px; height: 22px; border-radius: 50%; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.5 3.5L15 6.5' fill='none' stroke='%23c58c35' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat; }
+.card__points strong { display: block; color: var(--green); font-size: 15px; }
+.card__points span { display: block; color: var(--muted); font-size: 14px; line-height: 1.5; }
+@media (max-width: 900px) { .card--wide { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .card--wide__main { flex-direction: column; } }
+
+/* ---------- NEW: Print / Share Invoice (live preview) ---------- */
+.btn--invoice { margin-top: 8px; padding: 9px 14px; font-size: 13px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.inv-modal { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 16px; }
+.inv-modal[hidden] { display: none; }
+.inv-modal__backdrop { position: absolute; inset: 0; background: rgba(10, 28, 19, .65); backdrop-filter: blur(4px); }
+.inv-modal__dialog { position: relative; width: min(520px, 100%); max-height: calc(100vh - 32px); display: flex; flex-direction: column; background: #e9ece4; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg); animation: pop .35s ease; }
+.inv-modal__head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 18px; background: var(--green); color: #fff; font-size: 14px; }
+.inv-modal__head strong { font-family: var(--font-head); font-size: 17px; font-weight: 600; }
+.inv-modal__head .link-btn { color: #fff; text-decoration-color: rgba(255, 255, 255, .4); }
+.inv-modal__head .link-btn:hover { color: var(--gold); }
+.inv-modal__body { flex: 1; overflow-y: auto; padding: 16px; }
+.inv-modal__actions { padding: 12px 16px 14px; background: #fff; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.inv-actions__row { display: flex; gap: 8px; }
+.inv-actions__row .btn { flex: 1; }
+.inv-wa { display: flex; gap: 8px; }
+.inv-wa input { flex: 1; min-width: 0; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--offwhite); font-size: 14px; }
+.inv-wa input:focus { outline: none; border-color: var(--green); background: #fff; box-shadow: 0 0 0 4px rgba(22, 58, 42, .1); }
+.inv-wa .btn { margin: 0; }
+.inv-hint { font-size: 12px; color: var(--muted); text-align: center; }
+@media (max-width: 480px) { .inv-wa { flex-direction: column; } .inv-wa .btn { width: 100%; } }
+
+/* The invoice itself (sized in "em" so it scales on screen and on A4 paper) */
+.inv-paper { font-size: 11.5px; background: #fff; border-radius: 6px; box-shadow: var(--shadow); padding: 20px 18px; max-width: 460px; margin: 0 auto; }
+.invoice { color: #1b241f; font-family: var(--font-body); line-height: 1.4; display: flex; flex-direction: column; min-height: 420px; }
+.invoice__head { display: flex; justify-content: space-between; gap: 1em; padding-bottom: .9em; border-bottom: 2px solid var(--green); }
+.invoice__brand { display: flex; gap: .7em; align-items: center; }
+.invoice__logo { flex: none; width: 3em; height: 3em; border-radius: .75em; background: var(--green); color: var(--gold); display: grid; place-items: center; }
+.invoice__logo svg { width: 62%; height: 62%; }
+.invoice__brand strong { display: block; font-family: var(--font-head); font-size: 1.45em; color: var(--green); line-height: 1.1; }
+.invoice__brand small { display: block; margin-top: .25em; color: #66726b; font-size: .85em; }
+.invoice__meta { display: grid; gap: .15em; text-align: right; font-size: .9em; color: #4a5750; align-content: start; }
+.invoice__meta b { font-family: var(--font-head); font-size: 1.35em; letter-spacing: .12em; color: var(--gold-600); }
+.invoice__sample { justify-self: end; font-size: .8em; font-weight: 700; padding: .1em .7em; border-radius: 999px; background: var(--gold-100); color: #8a5c14; }
+.invoice__to { margin: .9em 0 .7em; font-size: .95em; color: #4a5750; }
+.invoice__table { width: 100%; border-collapse: collapse; font-size: .95em; }
+.invoice__table th { background: var(--green); color: #fff; text-align: left; padding: .55em .6em; font-size: .85em; font-weight: 600; }
+.invoice__table td { padding: .65em .6em; border-bottom: 1px solid #e8eae3; vertical-align: top; }
+.invoice__table .r { text-align: right; }
+.invoice__table small { display: block; color: #8a948d; font-size: .82em; }
+.invoice__totals { width: min(19em, 100%); margin: .9em 0 1.4em auto; display: grid; gap: .4em; font-size: .95em; }
+.invoice__totals div { display: flex; justify-content: space-between; gap: 1em; }
+.invoice__totals .grand { margin-top: .2em; padding-top: .55em; border-top: 2px solid var(--green); font-size: 1.3em; font-weight: 700; color: var(--green); }
+.invoice__foot { margin-top: auto; padding-top: .8em; border-top: 1px dashed #cfd3c8; text-align: center; color: #66726b; font-size: .85em; }
+@media screen and (max-width: 480px) { .invoice .col-rate { display: none; } .inv-paper { padding: 16px 12px; } }
+
+/* Print area: hidden on screen, becomes the A4 page when printing */
+#printArea { display: none; }
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body.is-printing-invoice > *:not(#printArea) { display: none !important; }
+  body.is-printing-invoice { background: #fff; }
+  body.is-printing-invoice #printArea { display: block; }
+  #printArea .invoice { font-size: 14px; min-height: 250mm; }
+  #printArea .invoice__table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #printArea .invoice__logo { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
 
 /* Pricing explainer (Step 1 + Step 2) */
 .howpay { display: flex; align-items: stretch; justify-content: center; gap: 14px; max-width: 880px; margin: 0 auto 40px; }
