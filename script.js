@@ -1,12 +1,13 @@
 /* ==========================================================
-   ShoFlow — Landing Page Scripts (Vanilla JS, no libraries)
+   ShopFlow — Landing Page Scripts (plain JavaScript, no libraries)
    ----------------------------------------------------------
-   1. CONFIG ............ edit your contact details & WhatsApp messages
+   1. CONFIG ............ contact details, WhatsApp messages, VIDEO LINKS
    2. Helpers + WhatsApp buttons
    3. Navbar + mobile drawer
    4. Scroll reveal
-   5. Live Preview (Counter Billing + Daily Report)
-   6. FAQ accordion
+   5. Feature videos
+   6. Live Preview (Counter Billing + Daily Report + Invoice)
+   7. FAQ accordion
    ========================================================== */
 
 /* ---------- 1. CONFIG — EDIT HERE ---------- */
@@ -21,11 +22,26 @@ const CONFIG = {
 
   // Messages that open pre-filled in WhatsApp. The key matches data-whatsapp="..." in index.html.
   messages: {
-    demo:  "Hi ShopFlow team, I'd like to book a FREE DEMO for my shop.\n\nShop Name: \nOwner Name: \nShop Type (spices / kirana / dry fruits / bakery / mini mart): ",
-    basic: "Hi ShopFlow team, I'd like to choose the Basic Setup (₹2,499 one-time). I understand Maintenance (₹299/month) continues after setup.\n\nShop Name: \nOwner Name: \nShop Type: ",
-    start: "Hi ShopFlow team, I'd like to get started with ShopFlow: Basic Setup (₹2,499 one-time) + Maintenance (₹299/month).\n\nShop Name: \nOwner Name: \nShop Type: ",
+    demo:    "Hi ShopFlow team, I'd like to book a FREE DEMO for my shop.\n\nShop Name: \nOwner Name: \nShop Type (spices / kirana / dry fruits / bakery / mini mart): ",
+    start:   "Hi ShopFlow team, I'd like to get started with ShopFlow: Basic Setup (₹2,499 one-time) + Maintenance (₹299/month).\n\nShop Name: \nOwner Name: \nShop Type: ",
     general: "Hi ShopFlow team, I'd like to know more about ShopFlow."
-  }
+  },
+
+  /* ===== FEATURE VIDEOS — PASTE YOUR YOUTUBE LINKS HERE =====
+     • Put the link between the quotes in  youtube: ""
+     • Any YouTube link works:  https://youtu.be/abc123XYZ00
+                                https://www.youtube.com/watch?v=abc123XYZ00
+                                https://youtube.com/shorts/abc123XYZ00
+     • Leave it empty ("") and the page shows "Video coming soon".
+     • Add, remove or reorder items freely — the menu updates by itself. */
+  videos: [
+    { title: "Dashboard",     youtube: "https://youtu.be/DvXJzATb8mA?si=088-hPpPR8lrQFc6", desc: "See today's sales, bills and low-stock items as soon as you open ShopFlow." },
+    { title: "Products",      youtube: "https://youtu.be/UvhggAhZocs?si=uf8W51BVECTPjsxy", desc: "Add products with price per kg, litre, packet or piece, and sort them into categories." },
+    { title: "Inventory",     youtube: "https://youtu.be/jpRq2R5o-GY?si=HK4_EAxc75EgYQc7", desc: "Check stock for every item and add new stock when a delivery arrives." },
+    { title: "New Sale",      youtube: "https://youtu.be/H_WAPAc9EaA?si=FtgruE-eE75HOQ8H", desc: "Bill a customer at the counter in seconds, then print or WhatsApp the bill." },
+    { title: "Sales History", youtube: "https://youtu.be/-k8xbc9fee8?si=dDpz76BUsJ7U97c7", desc: "Find any old bill, reprint it, share it again, return an item or cancel it." },
+    { title: "Reports",       youtube: "https://youtu.be/FOOa6RW9CWE?si=_LOc2TjKVF9TMnbF", desc: "Download your daily sales report as a PDF in one click." }
+  ]
 };
 
 /* ---------- 2. Helpers + WhatsApp buttons ---------- */
@@ -33,6 +49,7 @@ const $  = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const inr = (n) => "₹" + Number(n).toLocaleString("en-IN", { maximumFractionDigits: 2 });
 const num = (n) => Number(n).toLocaleString("en-IN", { maximumFractionDigits: 3 });
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 let toastTimer;
 function showToast(msg) {
@@ -48,7 +65,7 @@ function whatsappUrl(key) {
   return "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent(msg);
 }
 
-// Every [data-whatsapp="demo|basic|start"] button opens WhatsApp with its message
+// Every [data-whatsapp="demo|start"] button opens WhatsApp with its message
 $$("[data-whatsapp]").forEach((a) => { a.href = whatsappUrl(a.dataset.whatsapp); });
 
 // Footer contact links
@@ -60,6 +77,17 @@ $$("[data-contact]").forEach((el) => {
 });
 $$("[data-owner]").forEach((el) => { el.textContent = CONFIG.ownerName; });
 $("#year").textContent = new Date().getFullYear();
+
+// Keeps keyboard focus inside a popup/drawer while it is open
+function trapFocus(container, e) {
+  if (e.key !== "Tab") return;
+  const f = $$('a[href], button:not([disabled]), input:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])', container)
+    .filter((x) => x.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
 
 /* ---------- 3. Navbar + mobile drawer ---------- */
 (function initNav() {
@@ -73,14 +101,17 @@ $("#year").textContent = new Date().getFullYear();
 
   function setDrawer(open) {
     drawer.classList.toggle("is-open", open);
+    drawer.inert = !open;                 // closed menu links can't be reached with Tab
     burger.setAttribute("aria-expanded", String(open));
     burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    drawer.setAttribute("aria-hidden", String(!open));
   }
+  setDrawer(false);
   burger.addEventListener("click", () => setDrawer(!drawer.classList.contains("is-open")));
   drawer.addEventListener("click", (e) => { if (e.target.closest("a, button")) setDrawer(false); });
   window.addEventListener("resize", () => { if (window.innerWidth > 860) setDrawer(false); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setDrawer(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && drawer.classList.contains("is-open")) { setDrawer(false); burger.focus(); }
+  });
 
   // Highlight the current section link in the navbar
   const links = $$(".nav__links a");
@@ -95,7 +126,7 @@ $("#year").textContent = new Date().getFullYear();
         }
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    ["features", "how", "pricing", "faq"].forEach((id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+    ["features", "videos", "how", "pricing", "faq"].forEach((id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
   }
 })();
 
@@ -116,7 +147,84 @@ $("#year").textContent = new Date().getFullYear();
   items.forEach((el) => io.observe(el));
 })();
 
-/* ---------- 5. Live Preview ---------- */
+/* ---------- 5. Feature videos ---------- */
+(function initVideos() {
+  const menu = $("#vidMenu"), frame = $("#vidFrame");
+  if (!menu || !frame) return;
+  const list = CONFIG.videos || [];
+
+  // Turns any YouTube link into its 11-character video ID
+  function youtubeId(link) {
+    if (!link) return "";
+    const s = String(link).trim();
+    if (/^[\w-]{11}$/.test(s)) return s;
+    const m = s.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
+    return m ? m[1] : "";
+  }
+
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>';
+  const ICON_SOON = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+  menu.innerHTML = list.map((v, i) => {
+    const ready = !!youtubeId(v.youtube);
+    return `<button type="button" class="vids__item" role="tab" id="vid-tab-${i}" aria-controls="vidPanel"
+      aria-selected="false" tabindex="-1" data-i="${i}">
+      <span>${esc(v.title)}</span>
+      <i class="vids__status ${ready ? "is-ready" : ""}" title="${ready ? "Video ready" : "Coming soon"}">${ready ? ICON_PLAY : ICON_SOON}</i>
+    </button>`;
+  }).join("");
+  const tabs = $$(".vids__item", menu);
+
+  function show(i, focus) {
+    const v = list[i];
+    if (!v) return;
+    tabs.forEach((t, k) => {
+      const on = k === i;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    if (focus) tabs[i].focus();
+    $("#vidPanel").setAttribute("aria-labelledby", "vid-tab-" + i);
+    $("#vidTitle").textContent = v.title;
+    $("#vidDesc").textContent = v.desc || "";
+    $("#vidCount").textContent = `${i + 1} / ${list.length}`;
+
+    const id = youtubeId(v.youtube);
+    if (id) {
+      // Light thumbnail first; the real YouTube player loads only when the visitor presses play
+      frame.innerHTML = `<button type="button" class="vids__poster" aria-label="Play video: ${esc(v.title)}">
+          <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" />
+          <span class="vids__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg></span>
+        </button>`;
+      $(".vids__poster", frame).addEventListener("click", () => {
+        frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1"
+          title="${esc(v.title)} — ShopFlow video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>`;
+      });
+    } else {
+      frame.innerHTML = `<div class="vids__soon">
+          <span class="vids__soon-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><rect x="3" y="5" width="13" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 10l5-3v10l-5-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+          <strong>${esc(v.title)} video coming soon</strong>
+          <span>Want to see it now? We'll show you on a free demo.</span>
+          <a class="btn btn--small btn--gold" href="${whatsappUrl("demo")}" target="_blank" rel="noopener">Book Free Demo</a>
+        </div>`;
+    }
+  }
+
+  menu.addEventListener("click", (e) => { const b = e.target.closest(".vids__item"); if (b) show(+b.dataset.i); });
+  menu.addEventListener("keydown", (e) => {
+    const cur = tabs.findIndex((t) => t.classList.contains("is-active"));
+    const map = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+    if (e.key in map) { e.preventDefault(); show((cur + map[e.key] + tabs.length) % tabs.length, true); }
+    if (e.key === "Home") { e.preventDefault(); show(0, true); }
+    if (e.key === "End")  { e.preventDefault(); show(tabs.length - 1, true); }
+  });
+
+  show(0);
+})();
+
+/* ---------- 6. Live Preview ---------- */
 (function initPreview() {
   /* Sample products. Prices are per base unit (g, ml or packet).
      EDIT these to change what visitors can try in the demo. */
@@ -152,7 +260,7 @@ $("#year").textContent = new Date().getFullYear();
   function fmtConv(item, q) {
     if (item.kind === "weight") return q >= 1000 ? `${num(q / 1000)} kg = ${num(q)} g` : `${q} g = ${num(q / 1000)} kg`;
     if (item.kind === "volume") return q >= 1000 ? `${num(q / 1000)} L = ${num(q)} ml` : `${q} ml = ${num(q / 1000)} L`;
-    return `${q} × ₹60`;
+    return `${q} × ${inr(item.price)}`;
   }
   const lineTotal = (item, q) => Math.round(item.price * q * 100) / 100;
   const cartTotal = () => ITEMS.reduce((s, it) => s + lineTotal(it, state.cart[it.id] || 0), 0);
@@ -358,6 +466,7 @@ $("#year").textContent = new Date().getFullYear();
   $("#invClose").addEventListener("click", closeInvoice);
   $("#invBackdrop").addEventListener("click", closeInvoice);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !invModal.hidden) closeInvoice(); });
+  $("#invDialog").addEventListener("keydown", (e) => trapFocus($("#invDialog"), e));
   $("#invPrint").addEventListener("click", printInvoice);
   $("#invPdf").addEventListener("click", () => {
     showToast("In the print window, choose “Save as PDF”.");
@@ -372,7 +481,7 @@ $("#year").textContent = new Date().getFullYear();
   });
 
   $("#downloadPdf").addEventListener("click", () => {
-    showToast("In your ShoFlow, this downloads your itemized daily PDF report.");
+    showToast("In your ShopFlow, this downloads your itemized daily PDF report.");
   });
 
   // Tabs
@@ -403,7 +512,7 @@ $("#year").textContent = new Date().getFullYear();
   renderReport();
 })();
 
-/* ---------- 6. FAQ accordion ---------- */
+/* ---------- 7. FAQ accordion ---------- */
 (function initFaq() {
   const items = $$(".faq__item");
   items.forEach((item) => {

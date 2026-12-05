@@ -1,76 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ShopFlow — Billing & Stock Software for Retail Shops</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShopFlow — Billing & Stock Software for Retail Shops</title>
+  <meta name="description" content="Billing, stock and daily PDF report software for kirana stores, bakeries and mini marts. Setup ₹2,499, then ₹299/month. Book a free demo." />
+  <link rel="canonical" href="https://dezway-shopflow.vercel.app/" />
 
-<meta name="description" content="Billing, stock and daily PDF report software for kirana stores, bakeries and mini marts. Setup ₹2,499, then ₹299/month. Book a free demo." />
+  <!-- Open Graph: WhatsApp, Facebook, Instagram DMs, LinkedIn, Telegram -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShopFlow by Dezway Designs" />
+  <meta property="og:url" content="https://dezway-shopflow.vercel.app/" />
+  <meta property="og:title" content="ShopFlow — Simple Billing, Smart Stock & Daily PDF Reports" />
+  <meta property="og:description" content="Fast counter billing, live stock alerts, WhatsApp invoices and 1-click daily PDF reports for kirana stores, bakeries and mini marts. Book a free demo." />
+  <meta property="og:image" content="https://dezway-shopflow.vercel.app/og-image.jpg" />
+  <meta property="og:image:secure_url" content="https://dezway-shopflow.vercel.app/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ShopFlow billing app showing a bill total of ₹411, with the text: Simple billing, smart stock & daily PDF reports" />
+  <meta property="og:locale" content="en_IN" />
 
-<meta property="og:description" content="Fast billing, live stock alerts, WhatsApp invoices and daily PDF reports for retail shops. Book a free demo." />
-    <link rel="canonical" href="https://dezway-shopflow.vercel.app/" />
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ShopFlow — Simple Billing, Smart Stock & Daily PDF Reports" />
+  <meta name="twitter:description" content="Fast counter billing, live stock alerts, WhatsApp invoices and 1-click daily PDF reports for retail shops. Book a free demo." />
+  <meta name="twitter:image" content="https://dezway-shopflow.vercel.app/og-image.jpg" />
 
-    <!-- Open Graph: WhatsApp, Facebook, Instagram DMs, LinkedIn, Telegram -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="ShopFlow by Dezway Designs" />
-    <meta property="og:url" content="https://dezway-shopflow.vercel.app/" />
-    <meta
-      property="og:title"
-      content="ShopFlow — Simple Billing, Smart Stock & Daily PDF Reports"
-    />
-    <meta
-      property="og:description"
-      content="Fast counter billing, live stock alerts, WhatsApp invoices and 1-click daily PDF reports for kirana stores, bakeries and mini marts. Book a free demo."
-    />
-    <meta
-      property="og:image"
-      content="https://dezway-shopflow.vercel.app/og-image.jpg"
-    />
-    <meta
-      property="og:image:secure_url"
-      content="https://dezway-shopflow.vercel.app/og-image.jpg"
-    />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="ShopFlow billing app showing a bill total of ₹411, with the text: Simple billing, smart stock & daily PDF reports"
-    />
-    <meta property="og:locale" content="en_IN" />
+  <!-- Icons -->
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="./favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 
-    <!-- Twitter / X -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="ShopFlow — Simple Billing, Smart Stock & Daily PDF Reports"
-    />
-    <meta
-      name="twitter:description"
-      content="Fast counter billing, live stock alerts, WhatsApp invoices and 1-click daily PDF reports for retail shops. Book a free demo."
-    />
-    <meta
-      name="twitter:image"
-      content="https://dezway-shopflow.vercel.app/og-image.jpg"
-    />
-
-    <!-- Icons -->
-        <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="./favicon-32.png" type="image/png" sizes="32x32" />
-    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- Soft colour glow behind the glass panels (decoration only) -->
+  <div class="backdrop" aria-hidden="true"><i></i><i></i><i></i></div>
 
   <!-- ============ STICKY NAVBAR ============ -->
-  <!-- NOTE: every element with data-whatsapp opens WhatsApp with a ready message.
+  <!-- Every element with data-whatsapp opens WhatsApp with a ready message.
        The number and messages are set in CONFIG at the top of script.js -->
   <header class="nav" id="nav">
     <div class="container nav__inner">
@@ -81,63 +59,59 @@
         <span class="brand__name">ShopFlow</span>
       </a>
 
-
       <nav class="nav__links" aria-label="Main">
         <a href="#features">Features</a>
-        <a href="#preview">Live Preview</a>
+        <a href="#videos">Videos</a>
         <a href="#how">How It Works</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
       </nav>
 
-
       <div class="nav__actions">
-        <a class="btn btn--primary nav__cta" href="#" data-whatsapp="demo" target="_blank" rel="noopener">Book Free Demo</a>
-        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <a class="btn btn--primary nav__cta" href="https://wa.me/918111858488" data-whatsapp="demo" target="_blank" rel="noopener">Book Free Demo</a>
+        <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
 
-
     <!-- Mobile drawer -->
-    <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer" id="drawer">
       <nav class="drawer__inner" aria-label="Mobile">
         <a href="#features">Features</a>
-        <a href="#preview">Live Preview</a>
+        <a href="#videos">Videos</a>
         <a href="#how">How It Works</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
-        <a class="btn btn--primary btn--block" href="#" data-whatsapp="demo" target="_blank" rel="noopener">Book Free Demo</a>
+        <a class="btn btn--primary btn--block" href="https://wa.me/918111858488" data-whatsapp="demo" target="_blank" rel="noopener">Book Free Demo</a>
       </nav>
     </div>
   </header>
 
-
   <main id="main">
-
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="top">
-      <div class="hero__bg" aria-hidden="true"></div>
       <div class="container hero__grid">
         <div class="hero__copy">
-          <span class="pill reveal"><span class="pill__dot"></span> Official billing software for retail shops</span>
+          <span class="pill reveal"><span class="pill__dot"></span> Billing software made for retail shops</span>
           <h1 class="reveal">Simple Billing, Smart Stock &amp; Daily PDF Reports — <em>Built for Real Shops</em></h1>
           <p class="hero__sub reveal">
-            ShopFlow gives your counter a fast, distraction-free billing screen, keeps your stock always up to date, and gives you a neat daily sales report in one click. No hardware to buy. No confusing menus.
+            Bill customers in seconds, always know your stock, and get your day's sales report in one click. It works on the phone, tablet or laptop you already have.
           </p>
           <div class="hero__cta reveal">
-            <a class="btn btn--gold btn--lg" href="#" data-whatsapp="demo" target="_blank" rel="noopener">Book Free Demo</a>
-            <a class="btn btn--ghost btn--lg" href="#pricing">See Pricing</a>
+            <a class="btn btn--gold btn--lg" href="https://wa.me/918111858488" data-whatsapp="demo" target="_blank" rel="noopener">Book Free Demo</a>
+            <a class="btn btn--ghost btn--lg" href="#videos">
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M6 4.5v11l9-5.5-9-5.5z" fill="currentColor"/></svg>
+              Watch Videos
+            </a>
           </div>
           <ul class="hero__points reveal">
-            <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Branded with your shop name &amp; logo</li>
-            <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Training for you &amp; your staff</li>
+            <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Your shop name &amp; logo on every bill</li>
+            <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> We train you &amp; your staff</li>
             <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Backups &amp; support included</li>
           </ul>
         </div>
-
 
         <!-- ========== INTERACTIVE LIVE PREVIEW ========== -->
         <div class="hero__preview reveal" id="preview">
@@ -145,22 +119,19 @@
             <div class="preview__bar">
               <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="preview__title">ShopFlow · <strong>Your Spice Corner</strong></span>
-              <span class="preview__live"><i></i> Live demo</span>
+              <span class="preview__live"><i></i> Try it</span>
             </div>
-
 
             <div class="tabs" role="tablist" aria-label="Preview tabs">
               <button class="tab is-active" role="tab" id="tab-billing" aria-selected="true" aria-controls="panel-billing">Counter Billing</button>
               <button class="tab" role="tab" id="tab-report" aria-selected="false" aria-controls="panel-report" tabindex="-1">Daily Report</button>
             </div>
 
-
             <!-- Tab 1: Counter Billing -->
             <div class="panel is-active" role="tabpanel" id="panel-billing" aria-labelledby="tab-billing">
-              <p class="panel__hint">Tap <strong>+ Add</strong> on any item to try it — ShopFlow converts grams, kilos, ml and litres for you.</p>
+              <p class="panel__hint">Tap <strong>+ Add</strong> to try it. ShopFlow works out grams, kilos, ml and litres for you.</p>
               <div class="pos">
                 <ul class="pos__items" id="posItems" aria-label="Sample items"></ul>
-
 
                 <div class="pos__bill">
                   <div class="pos__head">
@@ -169,13 +140,11 @@
                   </div>
                   <ul class="pos__lines" id="posLines" aria-live="polite"></ul>
 
-
                   <div class="pos__pay" role="radiogroup" aria-label="Payment method">
                     <button type="button" class="chip is-active" role="radio" aria-checked="true" data-pay="Cash">Cash</button>
                     <button type="button" class="chip" role="radio" aria-checked="false" data-pay="UPI">UPI</button>
                     <button type="button" class="chip" role="radio" aria-checked="false" data-pay="Card">Card</button>
                   </div>
-
 
                   <div class="pos__total">
                     <span>Total</span>
@@ -190,7 +159,6 @@
               </div>
             </div>
 
-
             <!-- Tab 2: Daily Report -->
             <div class="panel" role="tabpanel" id="panel-report" aria-labelledby="tab-report" hidden>
               <div class="report__top">
@@ -204,13 +172,11 @@
                 </button>
               </div>
 
-
               <div class="stats">
                 <div class="stat"><span>Today's Sales</span><strong id="repSales">₹0</strong></div>
                 <div class="stat"><span>Bills</span><strong id="repBills">0</strong></div>
                 <div class="stat"><span>Avg. Bill</span><strong id="repAvg">₹0</strong></div>
               </div>
-
 
               <div class="split">
                 <div class="split__label">Payment split</div>
@@ -218,285 +184,285 @@
                 <ul class="split__legend" id="splitLegend"></ul>
               </div>
 
-
               <div class="stock">
                 <div class="split__label">Stock levels</div>
                 <ul id="stockList"></ul>
               </div>
 
-
               <div class="report__actions">
-                <button class="link-btn" id="cancelLast" type="button">↺ Cancel last bill (restores stock)</button>
+                <button class="link-btn" id="cancelLast" type="button">↺ Cancel last bill (stock goes back)</button>
               </div>
             </div>
 
-
-            <div class="preview__foot">Demo only — sample data. Your real ShopFlow uses your own products &amp; prices.</div>
+            <div class="preview__foot">Demo with sample data. Your ShopFlow uses your own products &amp; prices.</div>
           </div>
         </div>
       </div>
     </section>
 
-
-    <!-- ============ TRUST / SHOP TYPES STRIP ============ -->
+    <!-- ============ SHOP TYPES STRIP ============ -->
     <section class="strip" aria-label="Ideal businesses">
       <div class="container">
         <p class="strip__title">Made for the shops that keep neighbourhoods running</p>
         <ul class="strip__list">
-          <li><span class="strip__icon">🌶️</span> Spices &amp; Condiments</li>
-          <li><span class="strip__icon">🛒</span> Kirana &amp; Grocery</li>
-          <li><span class="strip__icon">🥜</span> Dry Fruits</li>
-          <li><span class="strip__icon">🥐</span> Bakeries</li>
-          <li><span class="strip__icon">🏪</span> Mini Marts</li>
-          <li><span class="strip__icon">🧾</span> Retail Counters</li>
+          <li><span class="strip__icon" aria-hidden="true">🌶️</span> Spices &amp; Condiments</li>
+          <li><span class="strip__icon" aria-hidden="true">🛒</span> Kirana &amp; Grocery</li>
+          <li><span class="strip__icon" aria-hidden="true">🥜</span> Dry Fruits</li>
+          <li><span class="strip__icon" aria-hidden="true">🥐</span> Bakeries</li>
+          <li><span class="strip__icon" aria-hidden="true">🏪</span> Mini Marts</li>
+          <li><span class="strip__icon" aria-hidden="true">🧾</span> Retail Counters</li>
         </ul>
       </div>
     </section>
-
 
     <!-- ============ FEATURES ============ -->
     <section class="section" id="features">
       <div class="container">
         <header class="section__head reveal">
-          <span class="eyebrow">Core features</span>
+          <span class="eyebrow">What you get</span>
           <h2>Everything your counter needs. Nothing it doesn't.</h2>
-          <p>Six practical tools, designed with real shop owners, so billing is quick and your stock is never a guess.</p>
+          <p>Simple tools that make billing quick and keep your stock correct.</p>
         </header>
-
 
         <div class="cards">
           <article class="card reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h3m3 0h2M8 16h3m3 0h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-            <h3>Counter Billing Screen</h3>
-            <p>A clean, distraction-free screen made for the counter. Add items, pick Cash, UPI or Card, and finish the bill in seconds.</p>
+            <div class="card__icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h3m3 0h2M8 16h3m3 0h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <h3>Fast Counter Billing</h3>
+            <p>Add items, choose Cash, UPI or Card, and finish the bill in seconds.</p>
           </article>
           <article class="card reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 8h14l-3-3M20 16H6l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <h3>Automatic Unit Conversion</h3>
-            <p>Sell 250 g from a kg-priced item, or 500 ml from a litre. kg ↔ g, litre ↔ ml, packets and pieces — all worked out for you.</p>
+            <div class="card__icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Grams, Kilos, ml &amp; Litres</h3>
+            <p>Sell 250 g from a per-kg price, or 500 ml from a per-litre price. ShopFlow does the maths.</p>
           </article>
           <article class="card reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 8l9 5 9-5M12 13v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+            <div class="card__icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 8l9 5 9-5M12 13v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
             <h3>Live Stock &amp; Low-Stock Alerts</h3>
-            <p>Every sale updates your stock instantly. Get a clear warning before a popular item runs out, so you reorder on time.</p>
+            <p>Every sale updates your stock. You get a warning before an item runs out.</p>
           </article>
           <article class="card reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M9 14L4 9l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10a6 6 0 010 12h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-            <h3>Easy Returns &amp; Bill Cancellation</h3>
-            <p>Customer returned an item? Or entered a wrong bill? Return one item or cancel the full bill — your stock is restored automatically.</p>
+            <div class="card__icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 14L4 9l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10a6 6 0 010 12h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <h3>Easy Returns &amp; Cancel Bill</h3>
+            <p>Return one item or cancel a full bill. Your stock goes back on its own.</p>
           </article>
           <article class="card reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M6 3h8l5 5v13H6V3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-            <h3>1-Click Daily PDF Reports</h3>
-            <p>Download a neat, itemized PDF of the day's sales with totals and payment split. Perfect for your records or your accountant.</p>
+            <div class="card__icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M6 3h8l5 5v13H6V3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <h3>1-Click Daily PDF Report</h3>
+            <p>Your day's sales, totals and payment split in one neat PDF. Easy to share with your accountant.</p>
           </article>
           <article class="card reveal">
-            <div class="card__icon"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="8" y="2.5" width="8" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="2" y="14" width="11" height="7.5" rx="1.5" fill="#fff" stroke="currentColor" stroke-width="1.8"/></svg></div>
-            <h3>Works on Phone, Tablet &amp; Laptop</h3>
-            <p>Use the device you already have. ShopFlow opens in your browser and fits any screen — nothing heavy to install.</p>
+            <div class="card__icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="8" y="2.5" width="8" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="2" y="14" width="11" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+            <h3>Phone, Tablet or Laptop</h3>
+            <p>Opens in your browser on any device. Nothing heavy to install, no machine to buy.</p>
           </article>
 
-          <!-- NEW FEATURE: A4 invoices & WhatsApp sharing (wide highlight card) -->
+          <!-- Wide highlight card: A4 invoices & WhatsApp sharing -->
           <article class="card card--wide reveal">
             <div class="card--wide__main">
-              <div class="card__icon"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M7 8V3h10v5M7 17H5a2 2 0 01-2-2v-5a2 2 0 012-2h14a2 2 0 012 2v5a2 2 0 01-2 2h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="7" y="14" width="10" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+              <div class="card__icon"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 01-2-2v-5a2 2 0 012-2h14a2 2 0 012 2v5a2 2 0 01-2 2h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="7" y="14" width="10" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
               <div>
                 <span class="tag-new">New</span>
-                <h3>Instant A4 Invoices &amp; WhatsApp Sharing</h3>
-                <p>Give every customer a clean, professional bill with your shop name and logo — on paper or on their phone, in seconds.</p>
-                <a class="card__link" href="#preview">See a sample invoice in the Live Preview →</a>
+                <h3>A4 Invoices &amp; WhatsApp Bills</h3>
+                <p>Give every customer a clean bill with your shop name and logo, on paper or on their phone.</p>
+                <a class="card__link" href="#preview">Try a sample invoice in the demo →</a>
               </div>
             </div>
             <ul class="card__points">
-              <li><strong>Print in 1 click</strong><span>Clean A4 invoices, ready for any printer.</span></li>
-              <li><strong>Save as A4 PDF anytime</strong><span>Download a PDF copy of any bill whenever you need it.</span></li>
-              <li><strong>Share on WhatsApp</strong><span>Send the bill to your customer's phone number right at checkout, or later from Sales History.</span></li>
+              <li><strong>Print in 1 click</strong><span>Clean A4 bills for any printer.</span></li>
+              <li><strong>Save as PDF</strong><span>Keep a PDF copy of any bill.</span></li>
+              <li><strong>Send on WhatsApp</strong><span>Share the bill to the customer's number at checkout or later.</span></li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
-
-    <!-- ============ HOW IT WORKS ============ -->
-    <section class="section section--tint" id="how">
+    <!-- ============ FEATURE VIDEOS ============ -->
+    <!-- The video list and YouTube links are set in CONFIG.videos at the top of script.js.
+         Paste a YouTube link there and it shows up here automatically. -->
+    <section class="section section--tint" id="videos">
       <div class="container">
         <header class="section__head reveal">
-          <span class="eyebrow">How setup works</span>
-          <h2>From first call to first bill in three simple steps</h2>
-          <p>We do the heavy lifting, so you can keep running your shop.</p>
+          <span class="eyebrow">Watch ShopFlow</span>
+          <h2>See the real software, screen by screen</h2>
+          <p>Short videos recorded from ShopFlow. Pick a screen to watch how it works.</p>
         </header>
 
+        <div class="vids reveal">
+          <aside class="vids__side">
+            <div class="vids__brand">
+              <strong>ShopFlow</strong>
+              <span>Feature videos</span>
+            </div>
+            <div class="vids__menu" id="vidMenu" role="tablist" aria-label="Feature videos" aria-orientation="vertical"></div>
+          </aside>
+
+          <div class="vids__stage" id="vidPanel" role="tabpanel">
+            <div class="vids__frame" id="vidFrame"></div>
+            <div class="vids__info">
+              <div>
+                <h3 id="vidTitle"></h3>
+                <p id="vidDesc"></p>
+              </div>
+              <span class="vids__count" id="vidCount"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section" id="how">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">How it works</span>
+          <h2>From first call to first bill in 3 steps</h2>
+          <p>We do the setup work, so you can keep running your shop.</p>
+        </header>
 
         <ol class="steps">
           <li class="step reveal">
             <span class="step__num">1</span>
-            <h3>Branded setup</h3>
-            <p>We set up ShopFlow with your shop logo, product categories and your initial product list, ready to use on day one.</p>
+            <h3>We set it up</h3>
+            <p>Send us your logo and product list. We add your shop name, categories and products.</p>
           </li>
           <li class="step reveal">
             <span class="step__num">2</span>
-            <h3>Hands-on training</h3>
-            <p>A simple, friendly training session for you and your staff, so everyone feels confident at the counter.</p>
+            <h3>We train your team</h3>
+            <p>A simple training session for you and your staff, so everyone is confident at the counter.</p>
           </li>
           <li class="step reveal">
             <span class="step__num">3</span>
-            <h3>Start billing daily</h3>
-            <p>Bill every day with peace of mind. Ongoing hosting, regular backups and support are taken care of for you.</p>
+            <h3>You start billing</h3>
+            <p>Bill every day. We take care of hosting, backups and support.</p>
           </li>
         </ol>
       </div>
     </section>
 
-
     <!-- ============ PRICING ============ -->
-    <section class="section" id="pricing">
+    <section class="section section--tint" id="pricing">
       <div class="container">
         <header class="section__head reveal">
-          <span class="eyebrow">Official pricing</span>
+          <span class="eyebrow">Pricing</span>
           <h2>Clear, honest pricing. No hidden charges.</h2>
-          <p>Two simple parts: a one-time setup to get your shop ready, then a small monthly fee to keep everything running.</p>
+          <p>Pay once for setup, then a small monthly fee to keep everything running.</p>
         </header>
 
-
-        <!-- Plain-language explanation so nobody thinks ₹299 alone buys the software -->
-        <div class="howpay reveal">
-          <div class="howpay__item">
-            <span class="howpay__num">1</span>
-            <div>
-              <strong>Pay ₹2,499 once</strong>
-              <span>We set up ShopFlow for your shop — logo, categories, products and training.</span>
-            </div>
-          </div>
-          <div class="howpay__plus" aria-hidden="true">+</div>
-          <div class="howpay__item">
-            <span class="howpay__num">2</span>
-            <div>
-              <strong>Then ₹299 every month</strong>
-              <span>Keeps your software hosted, backed up and supported.</span>
-            </div>
-          </div>
-        </div>
-
-
         <div class="pricing">
-          <!-- PLAN 1: edit price/features here -->
+          <!-- PART 1: edit price/features here -->
           <article class="plan reveal">
             <span class="plan__step">Step 1 · Pay once</span>
             <h3>Basic Setup</h3>
-            <div class="plan__price"><strong>₹2,499</strong><span>one-time setup</span></div>
+            <div class="plan__price"><strong>₹2,499</strong><span>one time</span></div>
             <ul class="plan__list">
-              <li>Shop branding and logo</li>
+              <li>Your shop name and logo</li>
               <li>Product categories</li>
-              <li>Initial product setup</li>
-              <li>Basic training</li>
+              <li>Your products added for you</li>
+              <li>Training for you &amp; staff</li>
             </ul>
-            <a class="btn btn--ghost-dark btn--block" href="#" data-whatsapp="basic" target="_blank" rel="noopener">Choose Basic Setup</a>
-            <p class="plan__fine">After setup, Maintenance (₹299/month) keeps ShopFlow running for your shop.</p>
           </article>
 
+          <div class="pricing__plus" aria-hidden="true">+</div>
 
-          <!-- PLAN 2 -->
+          <!-- PART 2 -->
           <article class="plan plan--featured reveal">
-            <span class="plan__badge">Needed to keep ShopFlow running</span>
-            <span class="plan__step">Step 2 · Monthly, after setup</span>
+            <span class="plan__step">Step 2 · Every month</span>
             <h3>Maintenance</h3>
             <div class="plan__price"><strong>₹299</strong><span>/ month</span></div>
             <ul class="plan__list">
-              <li>Hosting and maintenance</li>
+              <li>Hosting &amp; maintenance</li>
               <li>Bug fixes</li>
-              <li>Basic technical support</li>
+              <li>Technical support</li>
               <li>Regular backups</li>
             </ul>
-            <a class="btn btn--gold btn--block" href="#" data-whatsapp="start" target="_blank" rel="noopener">Get Started with ShopFlow</a>
-            <p class="plan__fine">You begin with Basic Setup (₹2,499), then continue with ₹299/month.</p>
           </article>
         </div>
 
-
-        <!-- Total cost summary -->
+        <!-- Total cost summary + the single "get started" button -->
         <div class="summary reveal">
-          <h4>Your total cost, in simple words</h4>
           <div class="summary__grid">
-            <div><span>To get started</span><strong>₹2,499</strong><small>one time</small></div>
-            <div><span>From then on</span><strong>₹299</strong><small>per month</small></div>
-            <div><span>Example: first year</span><strong>≈ ₹6,087</strong><small>₹2,499 + 12 × ₹299</small></div>
+            <div><span>To start</span><strong>₹2,499</strong><small>one time</small></div>
+            <div><span>Then</span><strong>₹299</strong><small>per month</small></div>
+            <div><span>First year total</span><strong>₹6,087</strong><small>₹2,499 + 12 × ₹299</small></div>
           </div>
-          <p><strong>Please note:</strong> ₹299/month is the care plan that follows your setup. It is not the price of the software on its own.</p>
+          <p>Both parts are needed. ₹299/month is not the price of the software on its own.</p>
+          <a class="btn btn--gold btn--lg" href="https://wa.me/918111858488" data-whatsapp="start" target="_blank" rel="noopener">Get Started on WhatsApp</a>
         </div>
 
-
-        <!-- Service commitment (edit hours, response time and backup policy here) -->
-        <div class="note reveal">
-          <h4>Our service commitment</h4>
-          <ul>
-            <li><strong>Support hours:</strong> Monday – Saturday, 10:00 AM – 7:00 PM (IST)</li>
-            <li><strong>Response time:</strong> Within 1 business day</li>
-            <li><strong>Backup schedule:</strong> Manual backups performed periodically, as needed</li>
-          </ul>
-        </div>
+        <!-- Service commitment (edit hours, response time and backup line here) -->
+        <ul class="promise reveal">
+          <li>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <div><strong>Support hours</strong><span>Mon – Sat, 10 AM – 7 PM (IST)</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <div><strong>Quick reply</strong><span>Within 1 working day</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><strong>Data backups</strong><span>Your shop data is backed up regularly</span></div>
+          </li>
+        </ul>
       </div>
     </section>
 
-
     <!-- ============ FAQ ============ -->
-    <section class="section section--tint" id="faq">
+    <section class="section" id="faq">
       <div class="container container--narrow">
         <header class="section__head reveal">
-          <span class="eyebrow">Common questions</span>
+          <span class="eyebrow">Questions</span>
           <h2>Questions shop owners ask us</h2>
         </header>
 
-
         <div class="faq reveal" id="faqList">
           <div class="faq__item">
-            <h3><button class="faq__q" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">What device do I need to use ShopFlow?<span class="faq__icon" aria-hidden="true"></span></button></h3>
-            <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Any phone, tablet or laptop with an internet connection will work. If you can open a website, you can use ShopFlow. There's no special billing machine to buy.</p></div></div>
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">What device do I need?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Any phone, tablet or laptop with internet. If you can open a website, you can use ShopFlow. No special billing machine needed.</p></div></div>
           </div>
           <div class="faq__item">
-            <h3><button class="faq__q" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">Can I sell in grams if my item is priced per kg?<span class="faq__icon" aria-hidden="true"></span></button></h3>
-            <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>Yes. Set the price per kg once, then bill 100 g, 250 g or 1.5 kg — ShopFlow works out the exact amount and reduces your stock correctly. It works the same for litre and ml, plus packets and pieces.</p></div></div>
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">Can I sell in grams if my price is per kg?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>Yes. Set the price per kg once, then bill 100 g, 250 g or 1.5 kg. ShopFlow works out the amount and reduces your stock correctly. Litres, ml, packets and pieces work the same way.</p></div></div>
           </div>
           <div class="faq__item">
-            <h3><button class="faq__q" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">What if a customer returns an item or I make a mistake on a bill?<span class="faq__icon" aria-hidden="true"></span></button></h3>
-            <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>You can return a single item or cancel the whole bill in a few taps. ShopFlow automatically puts the stock back, and your daily totals are corrected.</p></div></div>
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">What if a customer returns an item, or I make a mistake?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Return one item or cancel the whole bill in a few taps. The stock goes back and your daily totals are corrected.</p></div></div>
           </div>
           <div class="faq__item">
-            <h3><button class="faq__q" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">How long does setup take?<span class="faq__icon" aria-hidden="true"></span></button></h3>
-            <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>Most shops are ready to bill within a few days of sharing their logo and product list. We then train you and your staff, so you can start on a day that suits you. [Confirm your exact setup timeline before publishing]</p></div></div>
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">How long does setup take?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>Most shops are ready within a few days of sending their logo and product list. Then we train you and your staff, and you start on a day that suits you.</p></div></div>
           </div>
           <div class="faq__item">
-            <h3><button class="faq__q" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">Can I get my daily sales as a PDF?<span class="faq__icon" aria-hidden="true"></span></button></h3>
-            <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>Yes. With one click you get an itemized PDF of the day's sales, including each item sold, bill totals and the Cash / UPI / Card split. Save it, print it or share it with your accountant.</p></div></div>
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">Can I get my daily sales as a PDF?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>Yes. One click gives you a PDF with every item sold, bill totals and the Cash / UPI / Card split. Save it, print it or send it to your accountant.</p></div></div>
           </div>
           <div class="faq__item">
-            <h3><button class="faq__q" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">Can I print A4 bills or send invoices to customers on WhatsApp?<span class="faq__icon" aria-hidden="true"></span></button></h3>
-            <div class="faq__a" id="faq-a7" role="region" aria-labelledby="faq-q7"><div><p>Yes! Right after any sale (or anytime later from Sales History), you can print a clean A4 invoice, save it as a PDF, or share the bill directly to the customer's WhatsApp number.</p></div></div>
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">Can I print A4 bills or send them on WhatsApp?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-a7" role="region" aria-labelledby="faq-q7"><div><p>Yes. Right after a sale, or later from Sales History, you can print an A4 bill, save it as PDF, or send it to the customer's WhatsApp number.</p></div></div>
           </div>
           <div class="faq__item">
-            <h3><button class="faq__q" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">Is ₹299/month the full price of ShopFlow?<span class="faq__icon" aria-hidden="true"></span></button></h3>
-            <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div><p>No. ShopFlow has two parts: a one-time Basic Setup of ₹2,499 to get your shop ready, and then ₹299 per month for hosting, backups, bug fixes and support. The ₹299 monthly plan is not available on its own without the setup.</p></div></div>
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">Is ₹299/month the full price?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div><p>No. There are two parts: Basic Setup of ₹2,499 (one time), then ₹299 per month for hosting, backups, bug fixes and support. The monthly plan is not sold without the setup.</p></div></div>
           </div>
         </div>
       </div>
     </section>
-
 
     <!-- ============ FINAL CTA ============ -->
     <section class="cta">
       <div class="container">
         <div class="cta__box reveal">
           <h2>Ready to make billing the easiest part of your day?</h2>
-          <p>Message us on WhatsApp and see ShopFlow work with your own products. No pressure, no jargon.</p>
+          <p>Message us on WhatsApp and see ShopFlow with your own products. No pressure, no jargon.</p>
           <div class="cta__buttons">
-            <a class="btn btn--gold btn--lg" href="#" data-whatsapp="demo" target="_blank" rel="noopener">Book Free Demo</a>
+            <a class="btn btn--gold btn--lg" href="https://wa.me/918111858488" data-whatsapp="demo" target="_blank" rel="noopener">Book Free Demo</a>
             <a class="btn btn--outline-light btn--lg" href="#pricing">See Pricing</a>
           </div>
         </div>
       </div>
     </section>
   </main>
-
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
@@ -508,44 +474,41 @@
           </span>
           <span class="brand__name">ShopFlow</span>
         </a>
-        <p>Billing, inventory and daily reports for small shops that deserve simple, dependable software.</p>
+        <p>Billing, stock and daily reports for small shops that deserve simple, dependable software.</p>
       </div>
-
 
       <div>
         <h4>Quick links</h4>
         <ul>
           <li><a href="#features">Features</a></li>
-          <li><a href="#preview">Live Preview</a></li>
+          <li><a href="#videos">Videos</a></li>
           <li><a href="#how">How It Works</a></li>
           <li><a href="#pricing">Pricing</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
 
-
       <div>
         <h4>Contact</h4>
-        <!-- Contact details are filled automatically from CONFIG at the top of script.js -->
+        <!-- Contact details are filled from CONFIG at the top of script.js -->
         <ul>
           <li data-owner>Mohammed Muzammil</li>
-          <li>Phone: <a href="#" data-contact="phone">+91 81118 58488</a></li>
-          <li>Email: <a href="#" data-contact="email">mhdmuz313@gmail.com</a></li>
-          <li>WhatsApp: <a href="#" data-contact="whatsapp" target="_blank" rel="noopener">Chat with us</a></li>
+          <li>Phone: <a href="tel:+918111858488" data-contact="phone">+91 81118 58488</a></li>
+          <li>Email: <a href="mailto:mhdmuz313@gmail.com" data-contact="email">mhdmuz313@gmail.com</a></li>
+          <li>WhatsApp: <a href="https://wa.me/918111858488" data-contact="whatsapp" target="_blank" rel="noopener">Chat with us</a></li>
         </ul>
       </div>
     </div>
     <div class="container footer__bottom">
-      <span>© <span id="year"></span> ShopFlow. All rights reserved.</span>
+      <span>© <span id="year">2026</span> ShopFlow. All rights reserved.</span>
       <span>ShopFlow by Dezway Designs</span>
     </div>
   </footer>
 
-
   <!-- ============ A4 INVOICE PREVIEW (opened from the Live Preview) ============ -->
   <div class="inv-modal" id="invModal" hidden>
     <div class="inv-modal__backdrop" id="invBackdrop"></div>
-    <div class="inv-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="invTitle">
+    <div class="inv-modal__dialog" id="invDialog" role="dialog" aria-modal="true" aria-labelledby="invTitle">
       <div class="inv-modal__head">
         <strong id="invTitle">A4 Invoice Preview</strong>
         <button class="link-btn" id="invClose" type="button">✕ Close</button>
@@ -563,7 +526,7 @@
           <input id="invPhone" type="tel" inputmode="tel" placeholder="Customer's WhatsApp number" autocomplete="off" />
           <button class="btn btn--small btn--whatsapp" type="submit">Share on WhatsApp</button>
         </form>
-        <p class="inv-hint">Print or share right after a sale — or anytime later from Sales History.</p>
+        <p class="inv-hint">Print or share right after a sale, or later from Sales History.</p>
       </div>
     </div>
   </div>
@@ -573,7 +536,6 @@
 
   <!-- Toast (small message popup used by the live preview) -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 
   <script src="script.js"></script>
 </body>
