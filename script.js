@@ -24,8 +24,14 @@ const CONFIG = {
   messages: {
     demo:    "Hi ShopFlow team, I'd like to book a FREE DEMO for my shop.\n\nShop Name: \nOwner Name: \nShop Type (spices / kirana / dry fruits / bakery / mini mart): ",
     start:   "Hi ShopFlow team, I'd like to get started with ShopFlow: Basic Setup (₹2,499 one-time) + Maintenance (₹299/month).\n\nShop Name: \nOwner Name: \nShop Type: ",
+    offer:   "Hi ShopFlow team, I'd like to claim the FULL-YEAR OFFER: Setup + 12 months for ₹5,399 (instead of ₹6,087).\n\nShop Name: \nOwner Name: \nShop Type: ",
     general: "Hi ShopFlow team, I'd like to know more about ShopFlow."
   },
+
+  /* ===== ANNUAL OFFER — EDIT HERE =====
+     setup + monthly x 12 = normal price. "price" is what the customer pays for the full year upfront.
+     endsOn: optional last day of the offer, like "2026-12-31". Leave "" for no countdown. */
+  offer: { setup: 2499, monthly: 299, price: 5399, endsOn: "" },
 
   /* ===== FEATURE VIDEOS — PASTE YOUR YOUTUBE LINKS HERE =====
      • Put the link between the quotes in  youtube: ""
@@ -525,4 +531,27 @@ function trapFocus(container, e) {
       btn.setAttribute("aria-expanded", String(open));
     });
   });
+})();
+
+/* ---------- 8. Annual offer (fills prices, optional countdown) ---------- */
+(function initOffer() {
+  const o = CONFIG.offer;
+  if (!o) return;
+  const was = o.setup + o.monthly * 12;
+  const vals = { price: inr(o.price), was: inr(was), save: inr(was - o.price) };
+  $$("[data-offer]").forEach((el) => { el.textContent = vals[el.dataset.offer]; });
+
+  const box = $("#offerCountdown");
+  if (!box || !o.endsOn) return;
+  const end = new Date(o.endsOn + "T23:59:59").getTime();
+  if (isNaN(end)) return;
+  function tick() {
+    const ms = end - Date.now();
+    if (ms <= 0) { $("#offer").hidden = true; $$(".hero__offer").forEach((a) => (a.hidden = true)); return; }
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+    box.hidden = false;
+    box.textContent = `Offer ends in ${d}d ${h}h ${m}m`;
+  }
+  tick();
+  setInterval(tick, 60000);
 })();

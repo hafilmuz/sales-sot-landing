@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ShopFlow — Billing & Stock Software for Retail Shops</title>
-  <meta name="description" content="Billing, stock and daily PDF report software for kirana stores, bakeries and mini marts. Setup ₹2,499, then ₹299/month. Book a free demo." />
+  <meta name="description" content="Billing, stock and daily PDF report software for kirana stores, bakeries and mini marts. Setup ₹2,499, then ₹299/month, or pay the full year upfront for just ₹5,399. Book a free demo." />
   <link rel="canonical" href="https://dezway-shopflow.vercel.app/" />
 
   <!-- Open Graph: WhatsApp, Facebook, Instagram DMs, LinkedIn, Telegram -->
@@ -111,6 +111,7 @@
             <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> We train you &amp; your staff</li>
             <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Backups &amp; support included</li>
           </ul>
+          <a class="hero__offer reveal" href="#offer">🎉 Full-year offer: setup + 12 months for <b data-offer="price">₹5,399</b> <span>See offer →</span></a>
         </div>
 
         <!-- ========== INTERACTIVE LIVE PREVIEW ========== -->
@@ -346,7 +347,7 @@
         <header class="section__head reveal">
           <span class="eyebrow">Pricing</span>
           <h2>Clear, honest pricing. No hidden charges.</h2>
-          <p>Pay once for setup, then a small monthly fee to keep everything running.</p>
+          <p>Pay once for setup, then a small monthly fee. Or pay the full year upfront and save.</p>
         </header>
 
         <div class="pricing">
@@ -388,6 +389,32 @@
           </div>
           <p>Both parts are needed. ₹299/month is not the price of the software on its own.</p>
           <a class="btn btn--gold btn--lg" href="https://wa.me/918111858488" data-whatsapp="start" target="_blank" rel="noopener">Get Started on WhatsApp</a>
+        </div>
+
+
+        <!-- ===== ANNUAL OFFER (edit the numbers in CONFIG.offer in script.js; they fill in automatically) ===== -->
+        <div class="offer reveal" id="offer">
+          <span class="offer__ribbon">Limited offer</span>
+          <div class="offer__main">
+            <div class="offer__copy">
+              <span class="offer__eyebrow">Pay for the full year upfront</span>
+              <h3>Setup + 12 months of service <em>for just <span data-offer="price">₹5,399</span></em></h3>
+              <p>Pay everything in one go and skip the monthly payments. One payment, then a full year of hosting, backups and support with nothing more to pay.</p>
+              <ul class="offer__list">
+                <li>Basic Setup included</li>
+                <li>12 months of maintenance &amp; support</li>
+                <li>No monthly reminders</li>
+              </ul>
+            </div>
+            <div class="offer__deal">
+              <div class="offer__was">Normal price <s data-offer="was">₹6,087</s></div>
+              <div class="offer__now" data-offer="price">₹5,399</div>
+              <div class="offer__save">You save <b data-offer="save">₹688</b></div>
+              <div class="offer__countdown" id="offerCountdown" hidden></div>
+              <a class="btn btn--gold btn--lg btn--block" href="https://wa.me/918111858488" data-whatsapp="offer" target="_blank" rel="noopener">Claim the ₹5,399 Offer</a>
+              <small>Chat with us on WhatsApp to claim it</small>
+            </div>
+          </div>
         </div>
 
         <!-- Service commitment (edit hours, response time and backup line here) -->
@@ -440,6 +467,10 @@
           <div class="faq__item">
             <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">Can I print A4 bills or send them on WhatsApp?<span class="faq__icon" aria-hidden="true"></span></button></h3>
             <div class="faq__a" id="faq-a7" role="region" aria-labelledby="faq-q7"><div><p>Yes. Right after a sale, or later from Sales History, you can print an A4 bill, save it as PDF, or send it to the customer's WhatsApp number.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a8" id="faq-q8">What is the ₹5,399 offer?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-a8" role="region" aria-labelledby="faq-q8"><div><p>If you pay for the full year upfront, you pay ₹5,399 instead of ₹6,087 (₹2,499 setup + 12 × ₹299). That covers your setup and 12 months of hosting, backups, bug fixes and support, and you save ₹688.</p></div></div>
           </div>
           <div class="faq__item">
             <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">Is ₹299/month the full price?<span class="faq__icon" aria-hidden="true"></span></button></h3>
